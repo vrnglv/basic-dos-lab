@@ -1,5 +1,10 @@
 # DoS Lab — nginx + Docker
 
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![nginx](https://img.shields.io/badge/nginx-009639?logo=nginx&logoColor=white)
+![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?logo=kalilinux&logoColor=white)
+![Focus](https://img.shields.io/badge/focus-L7_DoS_defense-informational)
+
 A small lab where I take a web server offline with two application-layer (L7) DoS
 attacks, then add defenses and check on them. Everything runs in Docker
 on one Kali VM, on a network with no internet access so the attack tools can't
