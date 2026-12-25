@@ -54,7 +54,7 @@ RUN apt-get update && apt-get install -y apache2-utils curl && pip install slowl
 docker build -t dos-attacker ~/doslab/attacker
 ```
 
-![containers running](screenshots/docker-ps.png)
+![containers running](images/docker-ps.png)
 
 Check it's alive before attacking:
 
@@ -62,7 +62,7 @@ Check it's alive before attacking:
 docker run --rm --network doslab dos-attacker curl -s http://target/   # -> alive
 ```
 
-![baseline](screenshots/attacker-alive.png)
+![baseline](images/attacker-alive.png)
 
 ## Attack 1 — Slowloris
 
@@ -83,7 +83,7 @@ docker exec target sh -c "grep -c ':0050' /proc/net/tcp"
 Idle it's `1` (just the listener). Under attack it jumped to `[63]`. The site
 stopped answering — curl just timed out.
 
-![slowloris down](screenshots/doslab-down.png)
+![slowloris down](images/doslab-down.png)
 
 ## Defense 1 — timeouts + connection limit
 
@@ -112,11 +112,11 @@ Reload it:
 docker exec target nginx -t && docker exec target nginx -s reload
 ```
 
-![defense applied](screenshots/defender-done.png)
+![defense applied](images/defender-done.png)
 
 Ran the same attack again and the site stayed up the whole time.
 
-![slowloris defended](screenshots/doslab-alive-underattac1.png)
+![slowloris defended](images/doslab-alive-underattac1.png)
 
 ## Attack 2 — HTTP flood
 
@@ -146,7 +146,7 @@ Heads up: ab's "Failed requests" number looks huge (176k out of 100k) but that's
 just ab getting confused because the 200s and 503s are different sizes. The real
 story is ~88% blocked, ~12% served, server fine.
 
-![http flood rate limited](screenshots/http-flood-rate-limited.png)
+![http flood rate limited](images/http-flood-rate-limited.png)
 
 ## What I learned
 
