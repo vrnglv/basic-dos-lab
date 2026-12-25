@@ -54,8 +54,6 @@ RUN apt-get update && apt-get install -y apache2-utils curl && pip install slowl
 docker build -t dos-attacker ~/doslab/attacker
 ```
 
-![containers running](images/docker-ps.png)
-
 Check it's alive before attacking:
 
 ```bash
